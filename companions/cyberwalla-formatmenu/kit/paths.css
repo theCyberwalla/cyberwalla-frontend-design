@@ -1,0 +1,1601 @@
+/* Synced from the Cyberwalla site (origin/main bb4bad6a) on 2026-12-03. Do not edit: run scripts/sync-kit.mjs. */
+/*
+ * Learning paths: the index (#/paths) and the four path documents
+ * (#/paths/<slug>), rendered by paths.js. The home page reuses the index rows.
+ * Everything is scoped under .lp and built on the site tokens in styles.css,
+ * plus the few declared here.
+ *
+ * Type and rules carry the layout. One accent, the brand red, marks what
+ * matters: stage numbers, the links, and the key element of each diagram.
+ */
+.lp {
+  /* Same inset as .site-header, so the page hangs off the logo's left edge. */
+  --lp-gutter: max(1rem, calc((100vw - 76rem) / 2));
+  --lp-accent: #c1121f;
+  --lp-accent-rgb: 193 18 31;
+  --lp-accent-soft: #fbe3e4;
+  --lp-on-accent: #ffffff;
+  --lp-soft: #eff2ee;
+  padding-inline: var(--lp-gutter);
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+  color: var(--ink-2);
+}
+
+:root[data-theme="dark"] .lp {
+  --lp-accent: #ef5a5f;
+  --lp-accent-rgb: 239 90 95;
+  --lp-accent-soft: #3b2126;
+  --lp-on-accent: #170c0e;
+  --lp-soft: #1d2633;
+}
+
+.lp a:focus-visible {
+  outline: 2px solid var(--lp-accent);
+  outline-offset: 3px;
+}
+
+/* Sections take focus when the rail jumps to them; no ring for that. */
+.lp [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.lp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Type ─────────────────────────────────────────────────────── */
+.lp h1 {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.3rem, 5.8vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lp h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lp h3 {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lp-head {
+  padding-block: clamp(2.5rem, 7vh, 4.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.lp-lede {
+  max-width: 40rem;
+  margin: 1.4rem 0 0;
+  text-wrap: pretty;
+  color: var(--ink-2);
+  font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+  line-height: 1.5;
+}
+
+.lp-arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.lp-nowrap {
+  white-space: nowrap;
+}
+
+.lp-num {
+  flex: 0 0 auto;
+  margin-right: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text links: ink, underlined in the accent, with an arrow that nudges.
+   They flow as text, so the arrow stays with the last word when one wraps. */
+.lp-link {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lp-link-kind {
+  margin-right: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.lp-link .lp-arrow,
+.lp-kit-list .lp-arrow {
+  margin-left: 0.45rem;
+}
+
+.lp-link-text,
+.lp-prose a,
+.lp-fig figcaption a,
+.lp-todo a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lp-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.lp-link:hover .lp-arrow,
+.lp-row:hover .lp-arrow,
+.lp-next-link:hover .lp-arrow,
+.lp-kit-list a:hover .lp-arrow {
+  transform: translateX(4px);
+}
+
+/* Filter links in a page header (Products). The current one is underlined in
+   the accent, like every other link here. */
+.lp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lp-tabs a {
+  padding-block: 0.35rem;
+  color: var(--muted);
+}
+
+.lp-tabs a:hover,
+.lp-tabs a[aria-current] {
+  color: var(--ink);
+}
+
+.lp-tabs a[aria-current] {
+  box-shadow: inset 0 -2px 0 var(--lp-accent);
+}
+
+/* A second list on the same page (Labs, under Products). */
+.lp-sub {
+  padding-block: clamp(3rem, 7vw, 5rem) 1.5rem;
+}
+
+.lp-sub p {
+  max-width: 40rem;
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ── Index ────────────────────────────────────────────────────── */
+.lp-index {
+  border-top: 1px solid var(--line);
+}
+
+.lp-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+
+.lp-row h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  transition: color 0.15s ease;
+}
+
+/* The title's link covers the whole row, so the row is one target. */
+.lp-row :is(h2, h3) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The home page's brief rows: an h3 title and no stage list. */
+.lp-index.is-brief .lp-row h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+  transition: color 0.15s ease;
+}
+
+.lp-index.is-brief .lp-row-desc {
+  max-width: 44rem;
+}
+
+@media (min-width: 961px) {
+  .lp-index.is-brief .lp-row {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+  }
+}
+
+.lp-row-for {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lp-row-tagline {
+  margin: 0.3rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lp-row-desc {
+  max-width: 30rem;
+  margin: 0.5rem 0 0;
+  text-wrap: pretty;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.lp-row-stages {
+  margin: 0;
+  padding: 0;
+  counter-reset: lp-row;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.lp-row-stages li {
+  position: relative;
+  padding-left: 1.6rem;
+  counter-increment: lp-row;
+}
+
+.lp-row-stages li::before {
+  content: counter(lp-row);
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* The Training and Guides indexes put labelled facts where a path lists its
+   stages. */
+.lp-row-facts li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding-left: 0;
+  line-height: 1.5;
+}
+
+.lp-row-facts li + li {
+  margin-top: 0.3rem;
+}
+
+.lp-row-facts li::before {
+  content: none;
+}
+
+.lp-row-fact-k {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* The Tools index: a row there is not one link. It ends in its own two. */
+.lp-row.is-static:hover h2 {
+  color: var(--ink);
+}
+
+.lp-row-actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* The download is the row's one action, so it is the one filled control. */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--lp-accent);
+  border-radius: var(--radius);
+  background: var(--lp-accent);
+  padding: 0.4rem 1.15rem;
+  color: var(--lp-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.lp-btn:hover {
+  background: color-mix(in srgb, var(--lp-accent) 86%, var(--ink));
+}
+
+/* The user guide is the secondary action: same size and shape, outlined. */
+.lp-btn-outline {
+  background: transparent;
+  color: var(--lp-accent);
+}
+
+.lp-btn-outline:hover {
+  background: var(--lp-accent-soft);
+}
+
+/* The download's SHA-256, the last fact in the row: it wraps anywhere, and one
+   click selects all 64 characters so they copy as one string. */
+.lp-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.lp-hash[data-ready] {
+  user-select: all;
+}
+
+.lp-how code {
+  border-radius: 4px;
+  background: var(--lp-soft);
+  padding: 0.05rem 0.3rem;
+  font-size: 0.9em;
+}
+
+.lp-row > .lp-arrow {
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.lp-row:hover :is(h2, h3),
+.lp-row:hover > .lp-arrow {
+  color: var(--lp-accent);
+}
+
+.lp-glyph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lp-glyph .g-fill {
+  fill: var(--lp-accent);
+}
+
+.lp-glyph .g-line,
+.lp-glyph .g-dash {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.lp-glyph .g-dash {
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.lp-how {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-top: clamp(4rem, 9vw, 7rem);
+}
+
+.lp-how h2 {
+  max-width: 14ch;
+}
+
+.lp-tools-group {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.lp-tools-group > h2 {
+  margin-bottom: 0.5rem;
+}
+
+.lp-how-list {
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+}
+
+.lp-how-list dt {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lp-how-list dd {
+  max-width: 34rem;
+  margin: 0.3rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+/* ── Path document: header ────────────────────────────────────── */
+.lp-crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lp-crumb a:hover {
+  color: var(--lp-accent);
+}
+
+.lp-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 1.1rem;
+}
+
+.lp-facts dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.lp-facts dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+/* ── Path document: body ──────────────────────────────────────── */
+.lp-body {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Clears the sticky site header. */
+.lp-rail {
+  position: sticky;
+  top: 5.75rem;
+}
+
+.lp-main > section {
+  scroll-margin-top: 5.75rem;
+}
+
+.lp-rail-title {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.lp-rail ol {
+  margin: 0;
+  border-left: 1px solid var(--line);
+  padding: 0;
+  list-style: none;
+}
+
+.lp-rail a {
+  display: flex;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  padding: 0.42rem 0 0.42rem 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+
+.lp-rail a:hover {
+  color: var(--ink);
+}
+
+.lp-rail a[aria-current] {
+  border-left-color: var(--lp-accent);
+  color: var(--ink);
+}
+
+.lp-main > section + section,
+.lp-next {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.lp-prose > p {
+  max-width: 42rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.lp-stage-n {
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--lp-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-stage-lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.lp-stage-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 2.25rem;
+}
+
+.lp-stage-cols h3:not(:first-child) {
+  margin-top: 1.9rem;
+}
+
+.lp-stage-cols p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.lp-todo,
+.lp-done {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-todo {
+  counter-reset: lp-todo;
+}
+
+.lp-todo li,
+.lp-done li {
+  position: relative;
+  padding-left: 1.9rem;
+  line-height: 1.55;
+}
+
+.lp-todo li + li,
+.lp-done li + li {
+  margin-top: 0.7rem;
+}
+
+.lp-todo li {
+  counter-increment: lp-todo;
+}
+
+.lp-todo li::before {
+  content: counter(lp-todo);
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* A check mark drawn from two borders. */
+.lp-done li::before {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  left: 0.3rem;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--lp-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lp-stage .lp-fig {
+  margin-top: 2.5rem;
+}
+
+.lp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin: 2.25rem 0 0;
+}
+
+.lp-outcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 1.75rem 0 0.75rem;
+}
+
+.lp-outcome li {
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.lp-outcome li + li {
+  margin-top: 0;
+}
+
+.lp-kit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 1.75rem;
+}
+
+.lp-kit-list {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-kit-list a {
+  display: block;
+}
+
+.lp-kit-list strong {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.lp-kit-list a:hover strong {
+  color: var(--lp-accent);
+}
+
+.lp-kit-list a > span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.lp-next {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.lp-next-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  width: 100%;
+}
+
+.lp-next-k {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lp-next-t {
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  transition: color 0.15s ease;
+}
+
+.lp-next-link .lp-arrow {
+  color: var(--muted);
+  font-size: 1.6rem;
+}
+
+.lp-next-link:hover .lp-next-t,
+.lp-next-link:hover .lp-arrow {
+  color: var(--lp-accent);
+}
+
+/* ── Diagrams ─────────────────────────────────────────────────── */
+.lp-fig {
+  margin: 0;
+}
+
+.lp-fig-body {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+}
+
+.lp-fig figcaption {
+  max-width: 46rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lp-fig p {
+  margin: 0;
+}
+
+/* Threat on the left, a dashed line running into a bar, the stage that
+   stops it on the right. */
+.lp-chain ol {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-chain-head,
+.lp-chain li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(3rem, 0.4fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.lp-chain-head {
+  margin-bottom: 1.1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.lp-chain-threat {
+  font-size: 1.04rem;
+  line-height: 1.45;
+}
+
+.lp-chain-link {
+  position: relative;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 10px);
+}
+
+.lp-chain-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  width: 4px;
+  height: 3rem;
+  border-radius: 2px;
+  background: var(--lp-accent);
+  transform: translateY(-50%);
+}
+
+.lp-chain-stop {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.lp-chain-stop strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.lp-chain-stop .lp-num {
+  color: var(--lp-accent);
+}
+
+/* Big numerals (the 3-2-1 rule): the number is the picture. */
+.lp-numerals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 3rem);
+}
+
+.lp-numeral-n {
+  display: block;
+  color: var(--lp-accent);
+  font-size: clamp(3.75rem, 9vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+.lp-numeral-t {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lp-numeral p {
+  margin-top: 0.3rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+/* An ordered strip: numbered stops joined by a line. */
+.lp-seq {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: lp-seq;
+  list-style: none;
+}
+
+.lp-seq li {
+  position: relative;
+  padding-top: 2.75rem;
+  counter-increment: lp-seq;
+}
+
+.lp-seq li::before {
+  content: counter(lp-seq);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.lp-seq li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.95rem - 1px);
+  right: -1.25rem;
+  left: 1.9rem;
+  height: 2px;
+  background: var(--line);
+}
+
+.lp-seq strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.lp-seq span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* The 5×5 risk grid. One hue, four steps, so the bands read as "more". */
+.lp-heat-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.lp-heat {
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr);
+  gap: 0.45rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lp-heat-ylabel {
+  grid-column: 1 / -1;
+}
+
+.lp-heat-yticks {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  align-items: center;
+  justify-items: end;
+}
+
+.lp-heat-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.lp-heat-cell {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 5px;
+  /* An inset line in the surface color stands in for a gap, so the grid
+     stays an exact 5×5 for the arrow overlay. */
+  box-shadow: inset 0 0 0 1.5px var(--panel);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-heat .low {
+  background: rgb(var(--lp-accent-rgb) / 0.08);
+  color: var(--muted);
+}
+
+.lp-heat .med,
+.lp-heat-key.med {
+  background: rgb(var(--lp-accent-rgb) / 0.22);
+}
+
+.lp-heat .high,
+.lp-heat-key.high {
+  background: rgb(var(--lp-accent-rgb) / 0.48);
+}
+
+.lp-heat .crit,
+.lp-heat-key.crit {
+  background: var(--lp-accent);
+  color: var(--lp-on-accent);
+}
+
+.lp-heat-key.low {
+  background: rgb(var(--lp-accent-rgb) / 0.08);
+}
+
+.lp-heat-cell.is-before {
+  outline: 2px dashed var(--lp-on-accent);
+  outline-offset: -5px;
+}
+
+.lp-heat-cell.is-after {
+  outline: 2.5px solid var(--ink);
+  outline-offset: -5px;
+}
+
+.lp-heat-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lp-heat-arrow path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lp-heat-arrow polygon {
+  fill: var(--ink);
+}
+
+.lp-heat-xticks {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+}
+
+.lp-heat-xlabel {
+  grid-column: 2;
+  text-align: right;
+}
+
+.lp-heat-notes {
+  display: grid;
+  gap: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.lp-heat-notes strong {
+  color: var(--ink);
+}
+
+.lp-heat-notes p {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.lp-heat-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.4rem 1.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-heat-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lp-heat-key {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  border-radius: 3px;
+}
+
+.lp-heat-notes p .lp-heat-key {
+  position: absolute;
+  top: 0.22em;
+  left: 0;
+}
+
+.lp-heat-key.is-before {
+  border: 2px dashed var(--ink-2);
+}
+
+.lp-heat-key.is-after {
+  border: 2.5px solid var(--ink);
+}
+
+/* One sentence in three labeled parts. */
+.lp-statement {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.lp-statement > span {
+  display: block;
+  border-top: 3px solid var(--lp-accent);
+  padding-top: 0.65rem;
+}
+
+.lp-statement-k {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.lp-statement-v {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+/* Terms with a definition and an example. */
+.lp-terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+}
+
+.lp-terms dt {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lp-terms dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.lp-terms dd span {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+/* Zones of control: rings on the left, what each one means on the right. */
+.lp-rings {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.lp-rings-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lp-ring-4 {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+
+.lp-ring-3 {
+  fill: var(--lp-soft);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.lp-ring-2 {
+  fill: var(--lp-accent-soft);
+}
+
+.lp-ring-1 {
+  fill: var(--lp-accent);
+}
+
+.lp-ring-n text {
+  fill: var(--ink);
+  font: 700 15px Inter, ui-sans-serif, system-ui, sans-serif;
+  text-anchor: middle;
+}
+
+.lp-ring-n text:first-child {
+  fill: var(--lp-on-accent);
+}
+
+.lp-ring-arrows line {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lp-rings-svg marker path {
+  fill: var(--ink-2);
+}
+
+.lp-rings-legend {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-rings-legend li {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  column-gap: 0.95rem;
+}
+
+.lp-rings-legend strong {
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+
+.lp-rings-legend p {
+  margin-top: 0.15rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.lp-zone-n {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lp-zone-n.z1 {
+  background: var(--lp-accent);
+  color: var(--lp-on-accent);
+}
+
+.lp-zone-n.z2 {
+  background: var(--lp-accent-soft);
+}
+
+.lp-zone-n.z3 {
+  border: 1.5px solid var(--line);
+  background: var(--lp-soft);
+}
+
+.lp-zone-n.z4 {
+  border: 1.5px dashed var(--muted);
+}
+
+/* Two-by-two: headers along the top and down the side, four cells. */
+.lp-quad {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.lp-quad-col,
+.lp-quad-row,
+.lp-quad-pos {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lp-quad-col {
+  padding-bottom: 0.25rem;
+}
+
+.lp-quad-row {
+  align-self: center;
+  padding-right: 0.5rem;
+}
+
+.lp-quad-pos {
+  display: none;
+}
+
+.lp-quad-cell {
+  min-height: 8.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 1.15rem 1.25rem;
+}
+
+.lp-quad-title {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+.lp-quad-title + p {
+  margin-top: 0.4rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.lp-quad-cell.is-start {
+  border-color: var(--lp-accent);
+  background: var(--lp-accent);
+  color: var(--lp-on-accent);
+}
+
+.lp-quad-cell.is-start p {
+  color: inherit;
+}
+
+/* Tiers: a bar that deepens with sensitivity, the data, then the rule. */
+.lp-tiers {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-tiers li {
+  display: grid;
+  grid-template-columns: 0.45rem minmax(0, 1fr) minmax(0, 16rem);
+  align-items: center;
+  column-gap: 1.15rem;
+}
+
+.lp-tier-bar {
+  align-self: stretch;
+  min-height: 3.5rem;
+  border-radius: 3px;
+  background: rgb(var(--lp-accent-rgb) / var(--lp-tier, 1));
+}
+
+.lp-tier-name strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.12rem;
+}
+
+.lp-tier-name span {
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.lp-tier-rule {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lp-table-wrap {
+  overflow-x: auto;
+}
+
+.lp-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.lp-table th,
+.lp-table td {
+  padding: 0.75rem 1.25rem 0.75rem 0;
+  line-height: 1.45;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lp-table th:last-child,
+.lp-table td:last-child {
+  padding-right: 0;
+}
+
+.lp-table thead th {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.lp-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lp-table tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+
+/* Filled for protected, hollow for readable; the word carries the meaning. */
+.lp-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lp-mark::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.lp-mark.is-open {
+  color: var(--lp-accent);
+}
+
+.lp-mark.is-open::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--lp-accent);
+}
+
+/* ── Smaller screens ──────────────────────────────────────────── */
+@media (max-width: 960px) {
+  /* The rail stops following and sits above the document as a contents list. */
+  .lp-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-rail {
+    position: static;
+  }
+
+  .lp-row {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    row-gap: 1rem;
+  }
+
+  .lp-row-stages {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .lp-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lp-glyph {
+    grid-column: 1 / -1;
+    width: 4.5rem;
+  }
+
+  .lp-row-main {
+    grid-area: 2 / 1;
+  }
+
+  .lp-row > .lp-arrow {
+    grid-area: 2 / 2;
+  }
+
+  .lp-row-stages {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .lp-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .lp-btn {
+    min-height: 2.75rem;
+  }
+
+  .lp-how,
+  .lp-facts,
+  .lp-stage-cols,
+  .lp-outcome,
+  .lp-kit,
+  .lp-heat-wrap,
+  .lp-rings,
+  .lp-statement,
+  .lp-terms,
+  .lp-numerals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-rings-svg {
+    max-width: 17rem;
+  }
+
+  /* Chain: each threat stacks above the stage that stops it, and the bar
+     moves to the stage's left edge. */
+  .lp-chain-head,
+  .lp-chain-link {
+    display: none;
+  }
+
+  .lp-chain li {
+    display: block;
+  }
+
+  .lp-chain-threat {
+    color: var(--muted);
+  }
+
+  .lp-chain-stop {
+    margin-top: 0.6rem;
+    border-left: 4px solid var(--lp-accent);
+    border-radius: 2px;
+    padding-left: 0.85rem;
+  }
+
+  /* Sequence: the line turns to run down the left. */
+  .lp-seq {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.35rem;
+  }
+
+  .lp-seq li {
+    padding: 0.15rem 0 0 2.75rem;
+  }
+
+  .lp-seq li:not(:last-child)::after {
+    top: 1.9rem;
+    right: auto;
+    bottom: -1.35rem;
+    left: calc(0.95rem - 1px);
+    width: 2px;
+    height: auto;
+  }
+
+  /* Two-by-two: one column, each cell carrying its own position label. */
+  .lp-quad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-quad > span {
+    display: none;
+  }
+
+  .lp-quad-pos {
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .lp-quad-cell {
+    min-height: 0;
+  }
+
+  .lp-quad-cell.is-start .lp-quad-pos {
+    color: inherit;
+  }
+
+  .lp-tiers li {
+    grid-template-columns: 0.45rem minmax(0, 1fr);
+    row-gap: 0.35rem;
+  }
+
+  /* Tables: one block per row, each cell labeled with its column heading. */
+  .lp-table {
+    min-width: 0;
+  }
+
+  .lp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lp-table tbody,
+  .lp-table tr,
+  .lp-table tbody th {
+    display: block;
+  }
+
+  .lp-table tbody tr + tr {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+
+  .lp-table tbody tr + tr > * {
+    border-top: 0;
+  }
+
+  .lp-table tbody th {
+    padding: 0 0 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .lp-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding: 0.28rem 0;
+  }
+
+  .lp-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .lp-tier-bar {
+    grid-row: 1 / span 2;
+  }
+
+  .lp-tier-rule {
+    grid-column: 2;
+  }
+}

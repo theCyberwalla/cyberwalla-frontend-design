@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example document page</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="paths.css" />
+    <link rel="stylesheet" href="guides.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <!-- Stand-in for the property's own header. -->
+    <header class="ex-bar"><span>Example</span><button type="button" data-theme-toggle>Dark theme</button></header>
+
+    <article class="lp lp-doc gd">
+      <header class="lp-head">
+        <nav class="lp-crumb" aria-label="Breadcrumb"><a href="../../cyberwalla-formatmenu/kit/example-menu.html">Guides</a><span aria-hidden="true">/</span><span>Privacy</span></nav>
+        <h1>Why Local-First Software Matters</h1>
+        <p class="lp-lede">What you give up when your work lives on someone else's servers, what local-first software changes, and how to tell the real thing from the label.</p>
+        <dl class="lp-facts">
+          <div><dt>Who it is for</dt><dd>Anyone who keeps notes, documents, photos, or records in cloud apps</dd></div>
+          <div><dt>Reading time</dt><dd>27 minutes</dd></div>
+          <div><dt>Last reviewed</dt><dd>October 2026</dd></div>
+        </dl>
+      </header>
+      
+    <figure class="lp-fig gd-fig">
+      <div class="lp-fig-body">
+    <ol class="gd-flow" style="--n:3">
+      
+      <li><strong>You type</strong><span>In the app, on your device</span></li>
+      <li class="is-key"><svg class="gd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><strong>It is saved</strong><span>In your browser's storage</span></li>
+      <li><strong>You export</strong><span>A file you keep as the second copy</span></li>
+    </ol></div>
+      <figcaption>The main figure sits under the header and shows the one idea the page is about.</figcaption>
+    </figure>
+      <div class="lp-body">
+        <nav class="lp-rail" aria-label="On this page">
+          <p class="lp-rail-title">On this page</p>
+          <ol>
+            <li><a href="#short">The short version</a></li>
+            <li><a href="#copy">The copy that counts</a></li>
+            <li><a href="#compare">Two ways to build</a></li>
+            <li><a href="#steps">Test an app</a></li>
+            <li><a href="#sources">Sources</a></li>
+            <li><a href="#related">On this site</a></li>
+          </ol>
+        </nav>
+        <div class="lp-main">
+          <section class="lp-prose" id="short" tabindex="-1">
+            <h2>The short version</h2>
+            <ul class="lp-done gd-takeaways">
+              <li>In a cloud app the copy that counts sits on the company's servers. In a local-first app it sits on your device, and so does the upkeep.</li>
+              <li>To test an app, turn on airplane mode, quit it, reopen it and edit something old.</li>
+              <li>The cloud is a sensible place for one copy and a poor place for the only copy.</li>
+              <li>Sync is not a backup, because it repeats deletions.</li>
+            </ul>
+          </section>
+          <section class="lp-prose gd-sec" id="copy" tabindex="-1">
+            <h2>Every app has a copy that counts</h2>
+            <p>Any app that works on more than one device keeps your work in several places. What differs is which copy counts. In a cloud app the copy on the company's servers is the real one. In a local-first app the copy on your device is the real one, and a server only passes changes along.</p>
+            <p>It is the difference between a library book and a book you own.</p>
+            
+    <aside class="gd-callout is-key">
+      <p class="gd-callout-title"><span class="gd-callout-dot" aria-hidden="true"></span>Three questions for each thing you keep</p>
+      <p>Where is the copy that counts, who can take it away, and where is the second copy?</p>
+    </aside>
+          </section>
+          <section class="lp-prose gd-sec" id="compare" tabindex="-1">
+            <h2>The same job, built two ways</h2>
+            <p>The two arrangements use the same parts. They differ in who holds the data and who does the upkeep.</p>
+            
+    <figure class="lp-fig gd-fig">
+      <div class="lp-fig-body"><div class="gd-split">
+      <div class="gd-split-side">
+        <p class="gd-split-title">A cloud app</p>
+        <ul><li>The complete copy is on the provider's servers</li><li>An account ties it to you</li><li>The provider runs the backups</li></ul>
+      </div>
+      <div class="gd-split-side is-yes">
+        <p class="gd-split-title">A local-first app</p>
+        <ul><li>The complete copy is on your device</li><li>No account is needed to open it</li><li>You run the backups</li></ul>
+      </div></div></div>
+      <figcaption>What changes is which copy is the real one, and who looks after it.</figcaption>
+    </figure>
+            <h3>What it costs you</h3>
+            <p>Local-first hands you the provider's chores. The table shows which ones.</p>
+            
+    <div class="lp-table-wrap">
+      <table class="lp-table" role="table" aria-label="Who does what">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Chore</th><th scope="col" role="columnheader">Cloud app</th><th scope="col" role="columnheader">Local-first app</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Backups</th><td role="cell" data-label="Cloud app">The provider</td><td role="cell" data-label="Local-first app">You</td></tr><tr role="row"><th scope="row" role="rowheader">Password reset</th><td role="cell" data-label="Cloud app">The provider</td><td role="cell" data-label="Local-first app">Nobody: keep it somewhere safe</td></tr><tr role="row"><th scope="row" role="rowheader">Moving to a new device</th><td role="cell" data-label="Cloud app">Sign in</td><td role="cell" data-label="Local-first app">Export, then import</td></tr>
+        </tbody>
+      </table>
+    </div>
+          </section>
+          <section class="lp-prose gd-sec" id="steps" tabindex="-1">
+            <h2>Test an app in two minutes</h2>
+            <p>You can check which kind of app you have without reading its documentation.</p>
+            
+    <ol class="gd-steps">
+      
+      <li>
+        <p class="gd-steps-title"><strong>Go offline</strong><span class="gd-steps-meta">10 seconds</span></p>
+        <div class="gd-steps-text"><p>Turn on airplane mode, then quit the app.</p></div>
+      </li>
+      <li>
+        <p class="gd-steps-title"><strong>Reopen it</strong><span class="gd-steps-meta">1 minute</span></p>
+        <div class="gd-steps-text"><p>Open something you made last month and change it.</p></div>
+      </li>
+      <li>
+        <p class="gd-steps-title"><strong>Read the result</strong></p>
+        <div class="gd-steps-text"><p>If the old item opens and the change sticks, the copy that counts is on your device.</p></div>
+      </li>
+    </ol>
+            
+    <aside class="gd-callout is-warn">
+      <p class="gd-callout-title"><svg class="gd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></svg>Sync is not a backup</p>
+      <p>Sync repeats a deletion on every device. Keep one copy that sync cannot reach.</p>
+    </aside>
+          </section>
+          <section class="lp-prose" id="sources" tabindex="-1">
+            <h2>Sources</h2>
+            <p>Checked in October 2026. Prices, features, and laws change, so confirm anything you plan to rely on.</p>
+            <ol class="gd-sources">
+              <li><a href="https://www.inkandswitch.com/essay/local-first/" target="_blank" rel="noopener noreferrer">Local-first software: you own your data, in spite of the cloud</a><span>Ink &amp; Switch, 2019</span></li>
+            </ol>
+          </section>
+          <section id="related" tabindex="-1">
+            <h2>On this site</h2>
+            <div class="lp-kit">
+    <div>
+      <h3>Apps</h3>
+      <ul class="lp-kit-list">
+        <li><a href="#"><strong>Password <span class="lp-nowrap">Vault<span class="lp-arrow" aria-hidden="true">&rarr;</span></span></strong><span>An offline, encrypted password and secrets vault.</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Learning paths</h3>
+      <ul class="lp-kit-list">
+        <li><a href="#"><strong>Privacy-First <span class="lp-nowrap">Operations<span class="lp-arrow" aria-hidden="true">&rarr;</span></span></strong><span>Decide on purpose which data may leave your devices.</span></a></li>
+      </ul>
+    </div></div>
+          </section>
+          <nav class="lp-next" aria-label="More guides">
+            <a class="lp-next-link" href="#">
+              <span class="lp-next-k">Next guide</span>
+              <span class="lp-next-t">A Practical Backup Plan for Small Teams</span>
+              <span class="lp-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="lp-link" href="../../cyberwalla-formatmenu/kit/example-menu.html"><span class="lp-link-text">All guides</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+    <script>
+      (function () {
+        var button = document.querySelector("[data-theme-toggle]");
+        function sync() {
+          button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light theme" : "Dark theme";
+        }
+        button.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+    <script src="rail-static.js"></script>
+  </body>
+</html>

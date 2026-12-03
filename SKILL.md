@@ -18,6 +18,8 @@ Order of authority when rules disagree:
 3. `cyberwalla-formatmenu` / `cyberwalla-formatpage`, when the page is a menu or a document.
 4. This skill.
 
+Install all six skills together. The five companions are siblings after installation. From a checkout, read their SKILL.md files under companions/. Use their bundled kits offline; refresh only when maintaining the kits.
+
 ## 0. Start from the kit
 
 `kit/` is the brand, ready to copy:

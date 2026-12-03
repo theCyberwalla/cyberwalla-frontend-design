@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example menu page</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="paths.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <!-- Stand-in for the property's own header. -->
+    <header class="ex-bar"><span>Example</span><button type="button" data-theme-toggle>Dark theme</button></header>
+
+    <main class="lp">
+      <header class="lp-head">
+        <h1>Guides</h1>
+        <p class="lp-lede">Long reads on security, privacy, and working with AI. Each one explains how the thing works, what the evidence says, and what to do about it.</p>
+        <!-- Optional: one row of filters. Leave it out when there is nothing to filter. -->
+        <nav class="lp-tabs" aria-label="Filter guides by topic">
+          <a aria-current="true" href="#">All guides</a>
+          <a href="#">Security</a>
+          <a href="#">Privacy</a>
+        </nav>
+      </header>
+      <section class="lp-index" aria-label="Guides">
+        <article class="lp-row">
+          <div class="lp-glyph"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="g-line" d="M35 34V24a13 13 0 0 1 26 0v10"/><rect class="g-fill" x="28" y="34" width="40" height="30" rx="4"/></svg></div>
+          <div class="lp-row-main">
+            <p class="lp-row-for">Security</p>
+            <h2><a href="../../cyberwalla-formatpage/kit/example-page.html">Choosing a Password Manager</a></h2>
+            <p class="lp-row-desc">How password managers work, what separates a good one from a risky one, and how to pick, set up, and live with one.</p>
+          </div>
+          <ul class="lp-row-stages lp-row-facts">
+            <li><span class="lp-row-fact-k">Length</span><span>35 min read</span></li>
+            <li><span class="lp-row-fact-k">Reviewed</span><span>October 2026</span></li>
+            <li><span class="lp-row-fact-k">For</span><span>Anyone choosing one for themselves, a family, or a small team</span></li>
+          </ul>
+          <span class="lp-arrow" aria-hidden="true">&rarr;</span>
+        </article>
+        <article class="lp-row">
+          <div class="lp-glyph"><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="g-line" x="20" y="10" width="56" height="40" rx="3"/><path class="g-line" d="M10 60H86"/><rect class="g-fill" x="37" y="21" width="22" height="18" rx="2"/></svg></div>
+          <div class="lp-row-main">
+            <p class="lp-row-for">Privacy</p>
+            <h2><a href="../../cyberwalla-formatpage/kit/example-page.html">Why Local-First Software Matters</a></h2>
+            <p class="lp-row-desc">What you give up when your work lives on someone else's servers, what local-first software changes, and how to tell the real thing from the label.</p>
+          </div>
+          <ul class="lp-row-stages lp-row-facts">
+            <li><span class="lp-row-fact-k">Length</span><span>27 min read</span></li>
+            <li><span class="lp-row-fact-k">Reviewed</span><span>October 2026</span></li>
+            <li><span class="lp-row-fact-k">For</span><span>Anyone who keeps notes, documents, photos, or records in cloud apps</span></li>
+          </ul>
+          <span class="lp-arrow" aria-hidden="true">&rarr;</span>
+        </article>
+        <article class="lp-row">
+          <div class="lp-glyph"><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="g-dash" x="18" y="8" width="60" height="14" rx="3"/><rect class="g-line" x="18" y="29" width="60" height="14" rx="3"/><rect class="g-fill" x="18" y="50" width="60" height="14" rx="3"/></svg></div>
+          <div class="lp-row-main">
+            <p class="lp-row-for">Business ops</p>
+            <h2><a href="../../cyberwalla-formatpage/kit/example-page.html">A Practical Backup Plan for Small Teams</a></h2>
+            <p class="lp-row-desc">How to build backups that restore: what to copy, where to keep it, how to keep ransomware out of it, and how to prove it works.</p>
+          </div>
+          <ul class="lp-row-stages lp-row-facts">
+            <li><span class="lp-row-fact-k">Length</span><span>27 min read</span></li>
+            <li><span class="lp-row-fact-k">Reviewed</span><span>October 2026</span></li>
+            <li><span class="lp-row-fact-k">For</span><span>Owners and office managers of teams with no IT staff</span></li>
+          </ul>
+          <span class="lp-arrow" aria-hidden="true">&rarr;</span>
+        </article>
+      </section>
+      <!-- Optional: a second group under its own short heading. -->
+      <header class="lp-sub">
+        <h2>Short reads</h2>
+        <p>One idea each, in a few minutes.</p>
+      </header>
+      <section class="lp-index" aria-label="Short reads">
+        <article class="lp-row">
+          <div class="lp-glyph"><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="g-fill" x="16" y="8" width="14" height="14" rx="2"/><rect class="g-line" x="16" y="29" width="14" height="14" rx="2"/><rect class="g-line" x="16" y="50" width="14" height="14" rx="2"/><path class="g-line" d="M40 15H80M40 36H80M40 57H68"/></svg></div>
+          <div class="lp-row-main">
+            <p class="lp-row-for">Security</p>
+            <h2><a href="../../cyberwalla-formatpage/kit/example-page.html">Five Settings to Change Today</a></h2>
+            <p class="lp-row-desc">The defaults worth changing on a new phone or laptop, in the order they pay off.</p>
+          </div>
+          <ul class="lp-row-stages lp-row-facts">
+            <li><span class="lp-row-fact-k">Length</span><span>6 min read</span></li>
+            <li><span class="lp-row-fact-k">Reviewed</span><span>October 2026</span></li>
+            <li><span class="lp-row-fact-k">For</span><span>Anyone setting up a new device</span></li>
+          </ul>
+          <span class="lp-arrow" aria-hidden="true">&rarr;</span>
+        </article>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var button = document.querySelector("[data-theme-toggle]");
+        function sync() {
+          button.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light theme" : "Dark theme";
+        }
+        button.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+  </body>
+</html>

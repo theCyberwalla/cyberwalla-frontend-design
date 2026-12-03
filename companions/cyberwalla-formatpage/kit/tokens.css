@@ -1,0 +1,79 @@
+/*
+ * What paths.css and guides.css expect from the page around them. On
+ * cyberwalla.com these come from styles.css, so do not load this file there.
+ * On any other property, load it before paths.css, or map these names onto
+ * the property's own tokens and skip the file.
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  --ink: #121722; /* headings */
+  --ink-2: #253044; /* body text */
+  --muted: #5e6b7d; /* labels, captions */
+  --line: #dbe3ea; /* hairlines */
+  --paper: #fbfcf8; /* page background */
+  --panel: #ffffff; /* figure frames */
+  --panel-2: #f0f6f5;
+  --logo-red: #c1121f;
+  --radius: 8px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #e8edf4;
+  --ink-2: #c9d3e0;
+  --muted: #9aa8ba;
+  --line: #2a3446;
+  --paper: #0f141c;
+  --panel: #171e29;
+  --panel-2: #1b2430;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/*
+ * Two base rules the site sets globally and the format relies on. :where()
+ * keeps them at the weight of a bare element rule, so they do not override
+ * the host property's own styles or anything in paths.css.
+ */
+:where(.lp),
+:where(.lp) * {
+  box-sizing: border-box;
+}
+
+:where(.lp) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * The accent. paths.css sets brand red on .lp, which is right for the site
+ * and for landing pages. Inside an app the one accent is brand teal, so add
+ * class "is-app" beside "lp" there. Never show both accents on one screen.
+ */
+.lp.is-app {
+  --lp-accent: #0f766e;
+  --lp-accent-rgb: 15 118 110;
+  --lp-accent-soft: #dcefec;
+  --lp-on-accent: #ffffff;
+}
+
+:root[data-theme="dark"] .lp.is-app {
+  --lp-accent: #2dd4bf;
+  --lp-accent-rgb: 45 212 191;
+  --lp-accent-soft: #15302d;
+  --lp-on-accent: #06201d;
+}
