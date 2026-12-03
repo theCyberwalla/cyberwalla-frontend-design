@@ -1,0 +1,392 @@
+/*
+ * Cyberwalla brand layer: font, colour tokens (light and dark), type scale,
+ * motion, and the few shared pieces every page needs (bar, wordmark, theme
+ * button, buttons, focus). Copy kit/ into the page's own assets and load this
+ * file first. Nothing here loads from another origin.
+ *
+ * Token names match cyberwalla-formatpage/kit/tokens.css, so paths.css and
+ * guides.css work on top of this file: load brand.css in place of tokens.css.
+ * On cyberwalla.com itself, styles.css already provides these; do not load
+ * this file there.
+ */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Tokens: "paper and rail", light (default) ---------- */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces: paper is the page, panels sit on it with a hairline. */
+  --paper: #fbfcf8;
+  --panel: #ffffff;
+  --panel-2: #f4f5f0; /* wells, hover */
+  --track: #eaece6; /* segmented-control tracks, meters */
+  --line: #dbe3ea; /* hairlines */
+  --line-strong: #bfc9d4;
+  --field: #6f7c8c; /* form-control edge: 3:1 against a panel */
+
+  /* Ink */
+  --ink: #121722; /* headings */
+  --ink-2: #253044; /* body text */
+  --muted: #5e6b7d; /* labels, captions: 5.3:1 on paper */
+
+  /* The navigation rail (apps only): the site's charcoal. */
+  --rail: #111722;
+  --rail-text: #c9d3e0;
+  --rail-text-strong: #ffffff;
+  --rail-line: #2a3446;
+  --rail-accent: #ff6b6b;
+
+  /* One accent: the logo red. Primary action, current item, focus. */
+  --logo-red: #c1121f;
+  --accent: #c1121f;
+  --accent-strong: #8a0d16; /* hover */
+  --accent-soft: #fdeaea; /* destructive warning background only */
+  --accent-ink: #ffffff; /* text on an accent fill */
+
+  /* States: a dot or icon beside words, never a tinted banner. */
+  --success: #227637;
+  --warning: #8f5300;
+  --danger: #b42318;
+
+  /* Inverse: destructive buttons and toasts, so red never means two things. */
+  --inverse: #111722;
+  --inverse-hover: #253044;
+  --inverse-ink: #ffffff;
+
+  --focus: #c1121f;
+  --shadow-overlay: 0 24px 56px -16px rgba(18, 23, 34, 0.28), 0 4px 12px rgba(18, 23, 34, 0.08);
+  --grid: #e3e6de; /* chart gridlines */
+
+  /* Shape */
+  --radius: 8px; /* panels */
+  --radius-sm: 6px; /* controls */
+  --radius-lg: 10px; /* dialogs */
+  --measure: 76rem; /* content column */
+
+  /* Type: Inter only. Three body steps; display and wordmark sit outside them. */
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-display: clamp(2.5rem, 6vw, 4.5rem);
+  --text-heading: clamp(1.5rem, 2.6vw, 2rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem; /* never above the fold below this */
+
+  /* Motion */
+  --dur: 160ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Dark ---------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0f141c;
+  --panel: #171e29;
+  --panel-2: #1b2430;
+  --track: #26303f;
+  --line: #2a3446;
+  --line-strong: #3e4a5e;
+  --field: #6b7a90;
+
+  --ink: #e8edf4;
+  --ink-2: #c9d3e0;
+  --muted: #9aa8ba;
+
+  --rail: #0b0f15;
+  --rail-accent: #ff8a92;
+
+  --logo-red: #ef5a5f; /* the logo red is 2.7:1 on dark; this one passes */
+  --accent: #ef5a5f;
+  --accent-strong: #ff8a92;
+  --accent-soft: #2a1a1d;
+  --accent-ink: #170c0e;
+
+  --success: #6bd586;
+  --warning: #f1bf5b;
+  --danger: #f0766b;
+
+  --inverse: #e8edf4;
+  --inverse-hover: #ffffff;
+  --inverse-ink: #0f141c;
+
+  --focus: #ef5a5f;
+  --shadow-overlay: 0 24px 56px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px #2a3446;
+  --grid: #263040;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+p,
+li {
+  max-width: 65ch;
+}
+
+/* Figures in a column line up. Only there: Inter's tabular setting also
+   widens hyphens, which looks broken in prose and file names. */
+.cw-num,
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The two base rules the menu and document formats expect (see tokens.css). */
+:where(.lp) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Bar: logo + wordmark left, links, theme button right ---------- */
+
+.cw-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  padding: 0.75rem max(1rem, calc((100vw - var(--measure)) / 2));
+}
+
+.cw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cw-brand img {
+  width: 42px;
+  height: auto;
+}
+
+.cw-wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* "Cyber" in ink, "walla" in the logo red, as on cyberwalla.com. */
+.cw-wordmark-red {
+  color: var(--logo-red);
+}
+
+/* A product name after the wordmark, e.g. "Cyberwalla DashboardMaker". */
+.cw-product {
+  border-left: 1px solid var(--line);
+  padding-left: 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cw-nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-right: auto;
+}
+
+.cw-nav a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.cw-nav a:hover,
+.cw-nav a[aria-current] {
+  color: var(--ink);
+}
+
+/* ---------- Buttons: one family, matched sizes ---------- */
+
+.cw-btn,
+.cw-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* 44px touch target */
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  padding: 0 1rem;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.cw-btn:hover,
+.cw-theme:hover {
+  border-color: var(--muted);
+}
+
+/* The one primary action on a view. */
+.cw-btn.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cw-btn.is-primary:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+/* Destructive: black fill, so red keeps one meaning. */
+.cw-btn.is-danger {
+  border-color: var(--inverse);
+  background: var(--inverse);
+  color: var(--inverse-ink);
+}
+
+.cw-btn.is-danger:hover {
+  background: var(--inverse-hover);
+}
+
+.cw-theme {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.cw-bar .cw-theme {
+  margin-left: auto; /* stays right whether or not the bar has links */
+}
+
+.cw-theme svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Moon in light (switch to dark), sun in dark. */
+.cw-theme .is-sun,
+:root[data-theme="dark"] .cw-theme .is-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .cw-theme .is-sun {
+  display: block;
+}
+
+/* ---------- States: dot plus words ---------- */
+
+.cw-state::before {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--muted);
+  content: "";
+}
+
+.cw-state.is-ok::before {
+  background: var(--success);
+}
+
+.cw-state.is-warn::before {
+  background: var(--warning);
+}
+
+.cw-state.is-bad::before {
+  background: var(--danger);
+}
+
+/* ---------- Small screens and motion ---------- */
+
+@media (max-width: 40rem) {
+  .cw-bar {
+    gap: 1rem;
+  }
+
+  .cw-nav,
+  .cw-product {
+    display: none;
+  }
+
+  .cw-brand {
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
